@@ -24,7 +24,7 @@
   <a href="#-contributions">Contributions</a> ·
   <a href="#-mathematical-formulation">Formulation</a> ·
   <a href="#-results">Results</a> ·
-  <a href="#-benchmark-corpora">Benchmarks</a> ·
+  <a href="#-repository-artifacts">Artifacts</a> ·
   <a href="#-repository-structure">Structure</a> ·
   <a href="#-reproduction">Reproduction</a> ·
   <a href="#-citation">Citation</a>
@@ -129,21 +129,28 @@ $$\mathcal{G}(R) = \begin{cases} R, & \text{if } B(R) = \emptyset \land V(R) = 1
 
 ---
 
-## 🛡 Data Provenance & Governance
+## 🛡 Data Provenance, Privacy & Access Boundaries
 
-> Evaluation combines three distinct corpora: (1) **Apex Commercial Waybills** ($N = 35{,}000$, shared waybill backbone from the companion ETA study spanning DHL Express, FedEx Ground, UPS Worldwide, and TCS Express with SHA-256 anonymized identifiers and perturbed coordinates); (2) the public **DataCo SMART Supply Chain** dataset ($N = 180{,}519$, Mendeley Data `10.17632/8gx2fvg2k6.5`); and (3) **MultiLog-7** ($N = 35{,}000$ turns across 7 trade languages). Proprietary commercial interaction records that cannot be redistributed in full are documented with explicit de-identification and access boundaries rather than substituted with fabricated records.
+> **No private or proprietary customer data is hosted in this repository.** Commercial customer dialogue transcripts, shipper/consignee PII, and raw proprietary TMS records remain strictly private and withheld from public redistribution. No synthetic substitute is presented as an original commercial record.
+
+| Corpus / Artifact | Source & Scale | Repository Availability & Privacy Boundary |
+|:---|:---|:---|
+| **Apex Customer Dialogue Logs** | 35,000 commercial waybills / support interactions | **Private / Restricted (Not Included).** Raw chat transcripts & proprietary TMS records are withheld; aggregate metrics appear in `results/emotion_rag_sota_benchmark.csv` and `results/carrier_frustration_metrics.csv`. Companion SHA-256 anonymized structural waybill fields are referenced in [Paper 1](https://github.com/ubashir43/Topography-Adaptive-Road-Circuity-Multi-Carrier-Freight-Transportation-ETA-Prediction). |
+| **DataCo Global Supply Chain** | 180,519 shipments | **Public External Corpus.** Hosted independently on Mendeley Data (`10.17632/8gx2fvg2k6.5`, Constante et al., 2019); this repo releases aggregate evaluation outputs in `results/dataco_global_benchmark.csv`. |
+| **MultiLog-7 Trade Corpus** | 35,000 turns (7 languages) | **Restricted (Not Included).** Proprietary multilingual dialogue logs are withheld; cross-lingual aggregate metrics appear in `results/multilingual_trade_evaluation.csv`. |
+| **Control-Tower UI Figures** (`Figs. 12–13`) | Prototype interface captures | **Synthetic Demo Fixtures.** Rendered exclusively from seeded mock shipments and placeholder visitor profiles (`seed=42`); zero real customer records are displayed. |
 
 ---
 
-## 📊 Benchmark Corpora & Outputs
+## 📊 Repository Artifacts
 
-| Artifact File | Role | Records / Rows |
-|:---|:---|---:|
-| [`results/emotion_rag_sota_benchmark.csv`](results/emotion_rag_sota_benchmark.csv) | Apex 5-architecture benchmark comparison (Table I) | 5 architectures |
-| [`results/multilingual_trade_evaluation.csv`](results/multilingual_trade_evaluation.csv) | MultiLog-7 language breakdown (Table II) | 7 languages (35k turns) |
-| [`results/dataco_global_benchmark.csv`](results/dataco_global_benchmark.csv) | DataCo shipping-mode evaluation (Table III) | 4 modes (180,519 rows) |
-| [`results/carrier_frustration_metrics.csv`](results/carrier_frustration_metrics.csv) | Carrier-level diagnostic frustration & deflection summary | 4 carriers |
-| [`results/emotion_rag_eval_data.npz`](results/emotion_rag_eval_data.npz) | Compressed evaluation simulation arrays (`seed=42`) | 35,000 samples |
+| Artifact File | Role | Contents & Privacy Status |
+|:---|:---|:---|
+| [`results/emotion_rag_sota_benchmark.csv`](results/emotion_rag_sota_benchmark.csv) | Apex 5-architecture benchmark comparison (Table I) | Aggregate summary metrics only (5 architectures) |
+| [`results/multilingual_trade_evaluation.csv`](results/multilingual_trade_evaluation.csv) | MultiLog-7 language breakdown (Table II) | Aggregate summary metrics only (7 languages) |
+| [`results/dataco_global_benchmark.csv`](results/dataco_global_benchmark.csv) | DataCo shipping-mode evaluation (Table III) | Aggregate summary metrics only (4 shipping modes) |
+| [`results/carrier_frustration_metrics.csv`](results/carrier_frustration_metrics.csv) | Carrier-level diagnostic summary | Aggregate carrier counts & rates (4 carriers) |
+| [`results/emotion_rag_eval_data.npz`](results/emotion_rag_eval_data.npz) | Non-PII simulation arrays (`seed=42`, `allow_pickle=False`) | Synthetic statistical distributions only (35,000 samples; not original commercial logs) |
 
 ---
 
@@ -204,7 +211,7 @@ pip install -r requirements.txt
 python scripts/run_experiments.py
 ```
 
-Running `scripts/run_experiments.py` regenerates the structured result tables and compressed evaluation state inside `results/`. If the companion Paper 1 waybill archive (`../Paper1/data/freight_waybills_35k_anonymized.csv`) is present alongside this directory, it loads the $35{,}000$ multi-carrier waybills directly; otherwise, it falls back deterministically to `seed=42` statistical cohort generation.
+Running `scripts/run_experiments.py` exports the summary result tables and compressed non-PII synthetic simulation arrays inside `results/` (no private commercial logs are included or synthesized as real records). If the anonymized companion Paper 1 structural CSV (`../Paper1/data/freight_waybills_35k_anonymized.csv`) is present alongside this directory, it reads its carrier and disruption strata directly; otherwise, it falls back to deterministic `seed=42` cohort simulation.
 
 ---
 

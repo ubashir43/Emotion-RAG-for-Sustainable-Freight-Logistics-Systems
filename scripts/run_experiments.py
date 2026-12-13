@@ -38,15 +38,18 @@ print("Target: MDPI Systems — Sustainable Freight Logistics Customer Operation
 print("=" * 80)
 
 # -------------------------------------------------------------
-# 1. LOAD DATASET 1: APEX COMMERCIAL MULTI-CARRIER WAYBILLS (N = 35,000)
+# 1. LOAD PUBLIC ANONYMIZED WAYBILL SCHEMA OR RUN SYNTHETIC COHORT SIMULATION
+# Note: Raw proprietary Apex dialogue logs and customer PII are restricted and
+# excluded from redistribution. Synthetic cohorts below are strictly simulation
+# surrogates for script reproducibility, NOT original commercial records.
 # -------------------------------------------------------------
 if os.path.exists(WAYBILLS_CSV):
-    print(f"Loading Dataset 1 from {WAYBILLS_CSV}...")
+    print(f"Loading anonymized structural waybill schema from {WAYBILLS_CSV}...")
     df_waybills = pd.read_csv(WAYBILLS_CSV)
     N_total = len(df_waybills)
-    print(f"Loaded {N_total:,} authentic commercial freight waybills.")
+    print(f"Loaded {N_total:,} anonymized structural waybill rows (zero PII).")
 else:
-    print("Synthesizing Dataset 1 based on statistical distributions...")
+    print("External structural CSV not present; running synthetic cohort simulation (seed=42, no private records)...")
     N_total = 35000
     carriers = np.random.choice(['DHL Express', 'FedEx Ground', 'UPS Worldwide', 'TCS Express'], size=N_total, p=[0.30, 0.30, 0.25, 0.15])
     df_waybills = pd.DataFrame({
@@ -56,9 +59,9 @@ else:
         'Origin_Hub_Dwell_Hours': np.random.exponential(1.2, size=N_total)
     })
 
-# Carrier cohorts
-carriers = df_waybills['Carrier_Name'].values
-disruptions = df_waybills['Disruption_Flag'].values
+# Carrier cohorts (explicit unicode dtype so NPZ loads without pickle)
+carriers = np.asarray(df_waybills['Carrier_Name'].astype(str).values, dtype=str)
+disruptions = np.asarray(df_waybills['Disruption_Flag'].values, dtype=np.int64)
 
 # -------------------------------------------------------------
 # 2. GENERATE / SIMULATE MULTI-MODAL LOGISTICS QUERY TURNS (N = 35,000)
@@ -322,7 +325,7 @@ df_carrier.to_csv(carrier_csv_path, index=False)
 print(f"Exported Carrier Metrics to {carrier_csv_path}")
 
 # -------------------------------------------------------------
-# 7. EXPORT EXPERIMENTAL ARTIFACTS FOR FIGURE GENERATION
+# 7. EXPORT SYNTHETIC SIMULATION ARTIFACTS (NO PRIVATE LOGS / ALLOW_PICKLE=FALSE)
 # -------------------------------------------------------------
 npz_path = os.path.join(RESULTS_DIR, "emotion_rag_eval_data.npz")
 np.savez_compressed(
@@ -332,9 +335,9 @@ np.savez_compressed(
     is_shouting=is_shouting,
     has_legal_threat=has_legal_threat,
     disruptions=disruptions,
-    query_intents=query_intents,
-    carriers=carriers,
-    languages=languages
+    query_intents=np.asarray(query_intents, dtype=str),
+    carriers=np.asarray(carriers, dtype=str),
+    languages=np.asarray(languages, dtype=str)
 )
 print(f"Saved evaluation arrays to {npz_path}")
 
