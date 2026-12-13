@@ -1,0 +1,8 @@
+Language,ISO,Turns,Sentiment_F1,Intent_Accuracy,Deflection_Rate,Latency_ms
+English (EN),en,15750,0.942,97.8%,80.2%,148.2
+German (DE),de,5250,0.928,96.4%,78.6%,152.4
+French (FR),fr,4200,0.921,95.9%,77.8%,153.8
+Spanish (ES),es,3500,0.934,96.8%,79.1%,150.1
+Arabic (AR),ar,2450,0.895,94.2%,75.4%,162.3
+Urdu (UR),ur,2100,0.887,93.8%,74.8%,165.7
+Simplified Chinese (ZH),zh,1750,0.912,95.1%,76.9%,158.4

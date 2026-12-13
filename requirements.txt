@@ -1,0 +1,12 @@
+# ═══════════════════════════════════════════════════════════════════
+# Paper 2: Emotion-RAG for Sustainable Freight Logistics Systems
+# Python Environment Requirements (Reproducible Research)
+# Recommended Python: 3.10, 3.11, or 3.12
+# ═══════════════════════════════════════════════════════════════════
+
+numpy>=1.24.0,<=2.3.1
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0

@@ -1,0 +1,6 @@
+Model_Architecture,Retrieval_Precision_at_5,MRR_at_5,Affective_Alignment,Autonomous_Deflection,Hallucination_Rate,SLA_Policy_Violations,p95_Turnaround_Latency
+Legacy Static TMS (Rule-Based),41.2%,0.384,28.4%,32.4%,0.0%,0.0%,42.0 ms
+Lexical BM25 RAG,58.4%,0.542,34.2%,51.8%,8.4%,5.2%,185.0 ms
+Dense Semantic RAG (MiniLM + FAISS),74.2%,0.718,46.8%,61.2%,6.2%,4.8%,620.0 ms
+Ungrounded Generative LLM (Zero-Shot),51.0%,0.485,72.4%,54.6%,12.4%,8.7%,2850.0 ms
+Emotion-RAG (Proposed Architecture),92.6%,0.894,94.2%,78.4%,0.2%,0.0%,152.20 ms
